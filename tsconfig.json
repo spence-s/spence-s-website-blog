@@ -14,7 +14,10 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
-    "noErrorTruncation": true
+    "noErrorTruncation": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "allowJs": true
   },
   "exclude": ["node_modules", "dist"]
 }
