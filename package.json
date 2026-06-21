@@ -33,7 +33,7 @@
     "check": "kosmic check",
     "clean": "kosmic clean",
     "dev": "kosmic dev",
-    "lint": "xo",
+    "lint": "kosmic lint",
     "migrate": "kosmic migrate",
     "prepare": "husky install",
     "start": "kosmic start",
