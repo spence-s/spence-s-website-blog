@@ -1,17 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 :root {
-  --ink-900: #1a132d;
-  --ink-700: #3a2f5f;
-  --ink-500: #6b6291;
-  --paper: #fdfaf3;
-  --panel: #fffefc;
-  --line: #e5dcc8;
-  --action: #0e9f8d;
-  --action-strong: #0b7e71;
-  --danger: #b62356;
-  color: var(--ink-900);
-  background: var(--paper);
+  color: #1a132d;
+  background: #fdfaf3;
   font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
@@ -28,10 +19,7 @@ body {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 15% 10%, #ffe5bc 0, transparent 35%),
-    radial-gradient(circle at 90% 15%, #c4f4e8 0, transparent 34%),
-    linear-gradient(160deg, #fff7e8 0%, #f8f2e8 50%, #f4efe6 100%);
+  background: white;
 }
 
 body,
@@ -42,7 +30,7 @@ input {
 }
 
 a {
-  color: var(--ink-700);
+  color: #3a2f5f;
   text-decoration: none;
 }
 
@@ -56,11 +44,11 @@ a {
 
 .card {
   width: min(100%, 38rem);
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: #fffefc;
+  border: 1px solid #e5dcc8;
   border-radius: 1rem;
   padding: clamp(1.2rem, 3vw, 2rem);
-  box-shadow: 0 1rem 2rem color-mix(in srgb, var(--ink-900) 10%, transparent);
+  box-shadow: 0 1rem 2rem rgba(26, 19, 45, 0.1);
 }
 
 .eyebrow {
@@ -68,7 +56,7 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.8rem;
-  color: var(--ink-500);
+  color: #6b6291;
 }
 
 h1 {
@@ -79,12 +67,12 @@ h1 {
 
 .lead {
   margin: 0.75rem 0 1.25rem;
-  color: var(--ink-700);
+  color: #3a2f5f;
 }
 
 .muted-row {
   margin: 0.9rem 0 0;
-  color: var(--ink-500);
+  color: #6b6291;
 }
 
 .muted-row a {
@@ -112,13 +100,13 @@ h1 {
 
 .primary-button {
   color: #f8fffd;
-  background: linear-gradient(135deg, var(--action), var(--action-strong));
+  background: linear-gradient(135deg, #0e9f8d, #0b7e71);
 }
 
 .ghost-button {
   background: #ffffffb3;
-  border-color: var(--line);
-  color: var(--ink-700);
+  border-color: #e5dcc8;
+  color: #3a2f5f;
 }
 
 .auth-card {
@@ -142,30 +130,30 @@ h1 {
 
 input {
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid #e5dcc8;
   border-radius: 0.65rem;
   background: #ffffffd8;
   padding: 0.62rem 0.7rem;
-  color: var(--ink-900);
+  color: #1a132d;
 }
 
 input:focus {
-  outline: 2px solid color-mix(in srgb, var(--action) 30%, transparent);
+  outline: 2px solid rgba(14, 159, 141, 0.3);
   outline-offset: 1px;
-  border-color: var(--action);
+  border-color: #0e9f8d;
 }
 
 input.invalid {
-  border-color: var(--danger);
+  border-color: #b62356;
 }
 
 input.valid {
-  border-color: var(--action);
+  border-color: #0e9f8d;
 }
 
 .form-error {
   margin: 0;
-  color: var(--danger);
+  color: #b62356;
   font-size: 0.9rem;
 }
 
@@ -179,14 +167,14 @@ input.valid {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid #e5dcc8;
   border-radius: 0.65rem;
   padding: 0.55rem 0.7rem;
   background: #fffef8;
 }
 
 .detail-row span {
-  color: var(--ink-500);
+  color: #6b6291;
 }
 
 @keyframes slide-up {

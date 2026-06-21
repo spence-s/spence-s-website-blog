@@ -20,6 +20,9 @@ export const users = new UsersMigration({
   sequence: '2025-01-02',
 });
 
+/**
+ Postgre Sessions
+ */
 export const sessions = new SessionsMigration({
   sequence: '2025-01-05',
 });
