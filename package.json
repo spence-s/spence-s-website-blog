@@ -38,14 +38,19 @@
     "test": "kosmic test",
     "test:watch": "kosmic test:watch"
   },
+  "prettier": {
+    "plugins": [
+      "prettier-plugin-packagejson"
+    ]
+  },
   "dependencies": {
-    "@kosmic/auth": "^0.1.0",
+    "@kosmic/auth": "file:../kosmic/packages/auth",
     "@kosmic/cli": "^0.1.0",
     "@kosmic/config": "^0.0.2",
     "@kosmic/db": "^0.1.0",
     "@kosmic/logger": "^0.0.4",
     "@kosmic/router": "^0.0.2",
-    "@kosmic/server": "^0.3.0",
+    "@kosmic/server": "file:../kosmic/packages/server",
     "@popperjs/core": "^2.11.8",
     "argon2": "^0.44.0",
     "camelcase": "^9.0.0",
@@ -64,9 +69,12 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.0.7",
     "npm-check-updates": "^22.2.3",
+    "prettier-plugin-packagejson": "^3.0.2",
     "rimraf": "^6.1.3",
     "type-fest": "^5.7.0",
     "typed-htmx": "^0.3.1",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16",
+    "xo": "^3.0.1"
   }
 }

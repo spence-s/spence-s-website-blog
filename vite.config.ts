@@ -1,6 +1,6 @@
-/* eslint-disable unicorn/prefer-module */
+/* eslint-disable unicorn/prefer-module -- vite config */
 import path from 'node:path';
-import {type UserConfig, createLogger} from 'vite'; // eslint-disable-line import-x/no-extraneous-dependencies, n/no-extraneous-import
+import {type UserConfig, createLogger} from 'vite';
 import {logger as viteLogger} from '@kosmic/logger';
 
 const config: UserConfig = {

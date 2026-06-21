@@ -5,7 +5,7 @@ export type LoginFormProps = {
 };
 
 /**
- * Render the minimal login form.
+ Render the minimal login form.
  */
 export function LoginForm({redirect, error, email}: LoginFormProps) {
   const query =
@@ -36,7 +36,7 @@ export function LoginForm({redirect, error, email}: LoginFormProps) {
         />
       </label>
 
-      {error ? <p className="form-error">{error}</p> : null}
+      {error === undefined ? null : <p className="form-error">{error}</p>}
 
       <button className="primary-button" type="submit">
         Log in

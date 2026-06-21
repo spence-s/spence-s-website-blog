@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-floating-promises -- this is as designed for tests */
 import test from 'node:test';
 
 test('should run tests', () => {

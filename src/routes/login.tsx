@@ -5,7 +5,7 @@ import {LoginForm} from '#components/login-form.js';
 import {auth} from '#server';
 
 /**
- * Render the login page.
+ Render the login page.
  */
 export async function get(ctx: Context, next: Next) {
   const redirect =
@@ -28,7 +28,7 @@ export async function get(ctx: Context, next: Next) {
 }
 
 /**
- * Handle login form submission.
+ Handle login form submission.
  */
 export async function post(ctx: Context, next: Next) {
   const redirect =

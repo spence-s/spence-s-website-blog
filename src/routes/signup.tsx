@@ -7,7 +7,7 @@ import {SignupForm} from '#components/signup-form.js';
 import {db} from '#db/index.js';
 
 /**
- * Render the signup page.
+ Render the signup page.
  */
 export async function get(ctx: Context, next: Next) {
   return ctx.render(
@@ -27,7 +27,7 @@ export async function get(ctx: Context, next: Next) {
 }
 
 /**
- * Handle signup form submission.
+ Handle signup form submission.
  */
 export async function post(ctx: Context, next: Next) {
   let userData: z.infer<typeof User.insertSchema> | undefined;
@@ -52,7 +52,10 @@ export async function post(ctx: Context, next: Next) {
   try {
     userData = await User.insertSchema.parseAsync(ctx.request.body);
   } catch (error) {
-    if (!(error instanceof z.ZodError)) throw error;
+    if (!(error instanceof z.ZodError)) {
+      throw error;
+    }
+
     errors.push(...error.issues);
   }
 
@@ -68,7 +71,10 @@ export async function post(ctx: Context, next: Next) {
       })
       .parseAsync(ctx.request.body);
   } catch (error) {
-    if (!(error instanceof z.ZodError)) throw error;
+    if (!(error instanceof z.ZodError)) {
+      throw error;
+    }
+
     errors.push(...error.issues);
   }
 

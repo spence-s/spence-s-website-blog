@@ -4,6 +4,7 @@ import {$$} from './query.ts';
 import * as Islands from '#islands/index.js';
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface DOMStringMap {
     island?: string;
     props?: string;
@@ -11,44 +12,43 @@ declare global {
 }
 
 /**
- * If you want to use your jsx views as preact components on the front end
- * you can easily implement an islands like architecture with preact.hydrate
- *
- * Simply wrap the component you want to hydate with a div with an id,
- * find the container component and hydrate it on the front-end with preact.hydrate
- *
- * In this way, only the component you want to hydrate will be loaded and re-rendered on the front-end
- *
- * We strongly reccomend you only reach for this as a last resort when htmx is not enough
- * for client side interactions. If you start reaching for this too much, you should consider
- * using a more robust front-end metaframework like next or remix.
+ If you want to use your jsx views as preact components on the front end
+ you can easily implement an islands like architecture with preact.hydrate
+
+ Simply wrap the component you want to hydate with a div with an id,
+ find the container component and hydrate it on the front-end with preact.hydrate
+
+ In this way, only the component you want to hydrate will be loaded and re-rendered on the front-end
+
+ We strongly reccomend you only reach for this as a last resort when htmx is not enough
+ for client side interactions. If you start reaching for this too much, you should consider
+ using a more robust front-end metaframework like next or remix.
  */
 export function initializeIslands($content: Element) {
   const $islands = $$('[data-island]', $content);
 
   for (const $island of $islands) {
-    if (!($island instanceof HTMLElement)) continue;
+    if (!($island instanceof HTMLElement)) {
+      continue;
+    }
 
     const islandName = camelcase($island.dataset.island ?? '', {
       pascalCase: true,
     });
 
     const Component: (props: any) => VNode | Promise<VNode> =
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       Islands[islandName as keyof typeof Islands];
 
-    if (Component) {
+    if (Component !== undefined) {
       $island.setAttribute('hx-boost', 'false');
       let hydrationData: Record<string, unknown> = {};
-      if ($island.dataset.props) {
+      if ($island.dataset.props !== undefined) {
         try {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-          hydrationData = JSON.parse($island.dataset.props ?? '') as Record<
+          hydrationData = JSON.parse($island.dataset.props) as Record<
             string,
             unknown
           >;
         } catch (error) {
-          // eslint-disable-next-line no-console
           console.error(error);
         }
       }

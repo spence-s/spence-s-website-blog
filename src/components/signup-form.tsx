@@ -13,7 +13,7 @@ export type SignupFormProps = {
 };
 
 /**
- * Render the minimal signup form.
+ Render the minimal signup form.
  */
 export function SignupForm({
   email,

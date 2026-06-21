@@ -14,7 +14,10 @@ export type Props = {
 };
 
 function Css({files}: {readonly files?: string[] | undefined}) {
-  if (!files) return null;
+  if (!files) {
+    return null;
+  }
+
   return (
     <>
       {files.map((fileName) => (
@@ -25,7 +28,10 @@ function Css({files}: {readonly files?: string[] | undefined}) {
 }
 
 function Script({file}: {readonly file?: string | undefined}) {
-  if (!file) return null;
+  if (file === undefined) {
+    return null;
+  }
+
   return <script type="module" src={`/${file}`} />;
 }
 

@@ -3,7 +3,7 @@ import type {Use} from '@kosmic/router';
 import Layout from '#components/layout.js';
 
 /**
- * Guard account routes behind authentication.
+ Guard account routes behind authentication.
  */
 export const use: Use = async (ctx, next) => {
   if (!ctx.isAuthenticated()) {
@@ -16,7 +16,7 @@ export const use: Use = async (ctx, next) => {
 };
 
 /**
- * Render the minimal account page.
+ Render the minimal account page.
  */
 export const get: Middleware = async (ctx, next) => {
   const {user} = ctx.state;
@@ -35,6 +35,7 @@ export const get: Middleware = async (ctx, next) => {
             <div className="detail-row">
               <span>Name</span>
               <strong>
+                {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions */}
                 {`${user?.first_name ?? ''} ${user?.last_name ?? ''}`.trim() ||
                   'Not set'}
               </strong>

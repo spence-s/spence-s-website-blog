@@ -4,10 +4,9 @@
     "outDir": "dist",
     "sourceMap": true,
     "declaration": true,
-    "module": "Node16",
+    "module": "nodenext",
     "target": "ES2022",
-    "lib": ["esnext"],
-    "types": ["node"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -17,7 +16,9 @@
     "noErrorTruncation": true,
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
-    "allowJs": true
+    "types": ["vite/client", "typed-htmx"],
+    "allowJs": true,
+    "rewriteRelativeImportExtensions": true
   },
   "exclude": ["node_modules", "dist"]
 }

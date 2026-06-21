@@ -1,10 +1,9 @@
 import _htmx from 'htmx.org';
 import {initializeIslands} from './islands.tsx';
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
 const htmx = _htmx as unknown as typeof _htmx.default; // fix ts types hack
 
-htmx.onLoad(function ($content) {
+htmx.onLoad(($content) => {
   if (!($content instanceof Element)) {
     return;
   }
@@ -13,6 +12,7 @@ htmx.onLoad(function ($content) {
 });
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface Event {
     detail?: {
       xhr?: XMLHttpRequest;
