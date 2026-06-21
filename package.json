@@ -30,6 +30,7 @@
   "types": "dist/src/index.d.ts",
   "scripts": {
     "build": "kosmic build",
+    "check": "kosmic check",
     "clean": "kosmic clean",
     "dev": "kosmic dev",
     "lint": "xo",
@@ -45,7 +46,7 @@
   },
   "dependencies": {
     "@kosmic/auth": "file:../kosmic/packages/auth",
-    "@kosmic/cli": "^0.1.0",
+    "@kosmic/cli": "file:../kosmic/packages/cli",
     "@kosmic/config": "^0.0.2",
     "@kosmic/db": "^0.1.0",
     "@kosmic/logger": "^0.0.4",
