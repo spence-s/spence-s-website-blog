@@ -11,7 +11,7 @@ export const get = async (ctx: Context, next: Next) => {
       <main className="page-shell">
         <section className="card">
           <p className="eyebrow">auth-template</p>
-          <h1>Simple auth starter</h1>
+          <h1>Kosmic Starter Template</h1>
           <p className="lead">
             Sign up, log in, and view your account details. Bare minimum setup,
             ready for customization.
