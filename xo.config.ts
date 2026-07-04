@@ -8,6 +8,7 @@ const xoConfig: XoConfigItem[] = [
     rules: {
       'capitalized-comments': 'off',
       '@typescript-eslint/naming-convention': 'off',
+      '@typescript-eslint/no-restricted-types': 'off',
     },
   },
 ];

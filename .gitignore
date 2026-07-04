@@ -10,6 +10,7 @@ coverage
 *.log
 .env
 .env.*
+!.env.example
 dist
 .dev
 .tsimp
@@ -21,3 +22,4 @@ scripts/archive
 *.db
 *.db-*
 api_key*.txt
+src/db/generated.ts
