@@ -9,7 +9,7 @@ export default function Counter({initialCount = 0}: Props) {
 
   return (
     <button
-      type="button"
+      type='button'
       onClick={() => {
         setCount(count + 1);
       }}
@@ -21,7 +21,7 @@ export default function Counter({initialCount = 0}: Props) {
 
 export function CounterIsland(props: Props) {
   return (
-    <div class="p-2" data-island="counter" data-props={JSON.stringify(props)}>
+    <div class='p-2' data-island='counter' data-props={JSON.stringify(props)}>
       <Counter {...props} />
     </div>
   );

@@ -3,7 +3,7 @@ import {initializeIslands} from './islands.tsx';
 
 const htmx = _htmx as unknown as typeof _htmx.default; // fix ts types hack
 
-htmx.onLoad(($content) => {
+htmx.onLoad($content => {
   if (!($content instanceof Element)) {
     return;
   }

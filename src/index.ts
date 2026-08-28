@@ -12,12 +12,12 @@ if (process.send) {
 }
 
 // throw to bubble up to uncaughtException
-process.on('unhandledRejection', (error) => {
+process.on('unhandledRejection', error => {
   throw error;
 });
 
 // exit on exception
-process.on('uncaughtException', (error) => {
+process.on('uncaughtException', error => {
   logger.error(error);
   process.exit(1);
 });

@@ -33,11 +33,11 @@ Node.prototype.on = function (name: string, selector, fn) {
 
   this.addEventListener(name, function (event: Event) {
     if (
-      fn &&
+      fn
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-      selector &&
-      event.target instanceof Element &&
-      event.target?.matches(selector)
+      && selector
+      && event.target instanceof Element
+      && event.target?.matches(selector)
     ) {
       // eslint-disable-next-line prefer-rest-params
       fn.apply(event.target, [...arguments]);
