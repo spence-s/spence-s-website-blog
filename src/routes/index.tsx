@@ -3,43 +3,16 @@ import Layout from '#components/layout.js';
 /**
  Render a tiny landing page with auth links.
  */
-export const get = async (ctx: Context, next: Next) => {
-  const loggedIn = ctx.isAuthenticated();
-
-  return ctx.render(
+export const get = async (ctx: Context, next: Next) =>
+  ctx.render(
     <Layout title="Auth Template">
       <main className="page-shell">
         <section className="card">
-          <p className="eyebrow">auth-template</p>
-          <h1>Kosmic Starter Template</h1>
-          <p className="lead">
-            Sign up, log in, and view your account details. Bare minimum setup,
-            ready for customization.
-          </p>
+          <h1>Spencer Snyder</h1>
+          <p className="lead"></p>
 
-          <div className="button-row">
-            {loggedIn === undefined ? (
-              <>
-                <a className="primary-button" href="/signup">
-                  Sign up
-                </a>
-                <a className="ghost-button" href="/login">
-                  Log in
-                </a>
-              </>
-            ) : (
-              <>
-                <a className="primary-button" href="/account">
-                  Go to account
-                </a>
-                <a className="ghost-button" href="/logout">
-                  Log out
-                </a>
-              </>
-            )}
-          </div>
+          <div className="button-row"></div>
         </section>
       </main>
     </Layout>,
   );
-};
