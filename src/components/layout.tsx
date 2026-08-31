@@ -1,6 +1,8 @@
 import type {ComponentChildren} from 'preact';
 import {config} from '@kosmic/config';
 import {kosmicServer} from '../server.ts';
+import Footer from './footer.tsx';
+import Header from './header.tsx';
 
 export type Props = {
   readonly children: ComponentChildren;
@@ -86,20 +88,19 @@ export function Layout({
           )}
       </head>
       <body>
-        <div className='h-3 border-b-2 border-ink bg-signal' aria-hidden='true' />
-        <header className='mx-auto flex max-w-7xl items-center justify-between border-x-2 border-b-2 border-ink px-5 py-5 sm:px-8'>
-          <a className='text-xl font-black tracking-[-0.05em] uppercase' href='/'>
-            Spencer Snyder<span className='text-signal-text'>_</span>
-          </a>
-          <nav aria-label='Primary navigation'>
-            <a className='nav-link' href='/'>Writing</a>
-          </nav>
-        </header>
-        {children}
-        <footer className='mx-auto flex max-w-7xl flex-wrap justify-between gap-4 border-2 border-ink px-5 py-8 font-mono text-xs font-bold uppercase tracking-[0.14em] sm:px-8'>
-          <span>Spencer Snyder</span>
-          <span>Built with Markdown</span>
-        </footer>
+        <a className='skip-link' href='#main-content'>Skip to content</a>
+        <div className='mx-auto min-h-screen max-w-7xl border-x-2 border-ink bg-paper'>
+          <div className='grid h-3 grid-cols-[1fr_5rem_2rem] border-b-2 border-ink' aria-hidden='true'>
+            <span className='bg-signal' />
+            <span className='border-l-2 border-ink bg-paper' />
+            <span className='border-l-2 border-ink bg-ink' />
+          </div>
+          <Header />
+          <main id='main-content' className='min-h-[70vh]'>
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   );
